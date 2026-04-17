@@ -1,0 +1,423 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Resume Generator</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        background-image: url("soft-golden-yellow-blending-into-warm-orange-for-a-smooth-gradient-free-photo.jpg");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+
+      table {
+        background-color: #f8f4f1;
+        border-collapse: collapse;
+        border: 3px solid black;
+        width: 600px;
+        margin: auto;
+      }
+
+      td {
+        padding: 10px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      #head {
+        background-color: #c0bab6;
+        color: white;
+        text-align: center;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .gender-box input {
+        width: auto;
+      }
+
+      .submit-btn {
+        background-color: #c0bab6;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 10px;
+      }
+
+      .submit-btn:hover {
+        background-color: #a89f99;
+      }
+
+      #resumeOutput {
+        display: none;
+        width: 700px;
+        margin: 30px auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      #resumeOutput h1 {
+        margin-top: 10px;
+        margin-bottom: 5px;
+      }
+
+      #resumeOutput h2 {
+        color: #444;
+        border-bottom: 2px solid #c0bab6;
+        padding-bottom: 5px;
+        margin-top: 20px;
+      }
+
+      #resumeOutput img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #444;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form id="myforms" onsubmit="return validateForm();">
+      <table cellpadding="12">
+        <tr>
+          <td colspan="3" id="head">
+            <h2>Resume Creation Form</h2>
+          </td>
+        </tr>
+
+        <tr>
+          <td>PHOTO</td>
+          <td>:</td>
+          <td>
+            <input type="file" name="photo" id="photo" accept="image/*" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>NAME</td>
+          <td>:</td>
+          <td>
+            <input type="text" name="name" placeholder="Enter your name" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>EMAIL</td>
+          <td>:</td>
+          <td>
+            <input type="email" name="email" placeholder="Enter your email" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>DATE OF BIRTH</td>
+          <td>:</td>
+          <td>
+            <input type="date" name="dob" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>PHONE NUMBER</td>
+          <td>:</td>
+          <td>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter your phone number"
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td>GENDER</td>
+          <td>:</td>
+          <td class="gender-box">
+            <input type="radio" name="gender" value="Male" /> Male
+            <input type="radio" name="gender" value="Female" /> Female
+          </td>
+        </tr>
+
+        <tr>
+          <td>SHORT BIO</td>
+          <td>:</td>
+          <td>
+            <textarea
+              name="bio"
+              rows="4"
+              placeholder="Write a short bio"
+            ></textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <td>SKILLS</td>
+          <td>:</td>
+          <td>
+            <textarea
+              name="skills"
+              rows="4"
+              placeholder="Enter skills separated by commas"
+            ></textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <td>EDUCATION</td>
+          <td>:</td>
+          <td>
+            <select name="education">
+              <option value="">Select Education</option>
+              <option value="High School">High School</option>
+              <option value="Bachelor's Degree">Bachelor's Degree</option>
+              <option value="Master's Degree">Master's Degree</option>
+              <option value="PhD">PhD</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td>EXPERIENCE</td>
+          <td>:</td>
+          <td>
+            <select name="experience">
+              <option value="">Select Experience</option>
+              <option value="Fresher">Fresher</option>
+              <option value="1-3 Years">1-3 Years</option>
+              <option value="3-5 Years">3-5 Years</option>
+              <option value="5+ Years">5+ Years</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td>LINKEDIN</td>
+          <td>:</td>
+          <td>
+            <input
+              type="url"
+              name="linkedin"
+              placeholder="Enter LinkedIn URL"
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td>GITHUB</td>
+          <td>:</td>
+          <td>
+            <input type="url" name="github" placeholder="Enter GitHub URL" />
+          </td>
+        </tr>
+
+        <tr>
+          <td>PROJECTS</td>
+          <td>:</td>
+          <td>
+            <textarea
+              name="projects"
+              rows="4"
+              placeholder="Enter project details"
+            ></textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="3" style="text-align: center">
+            <input type="submit" value="Generate Resume" class="submit-btn" />
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <div id="resumeOutput"></div>
+
+    <script>
+      function validateForm() {
+        let form = document.forms["myforms"];
+
+        let name = form["name"].value.trim();
+        let email = form["email"].value.trim();
+        let dob = form["dob"].value;
+        let phone = form["phone"].value.trim();
+        let bio = form["bio"].value.trim();
+        let skills = form["skills"].value.trim();
+        let education = form["education"].value;
+        let experience = form["experience"].value;
+        let linkedin = form["linkedin"].value.trim();
+        let github = form["github"].value.trim();
+        let projects = form["projects"].value.trim();
+
+        let gender = "";
+        let genderOptions = form["gender"];
+
+        for (let i = 0; i < genderOptions.length; i++) {
+          if (genderOptions[i].checked) {
+            gender = genderOptions[i].value;
+          }
+        }
+
+        let photoInput = document.getElementById("photo");
+        let photoFile = photoInput.files[0];
+
+        let namePattern = /^[A-Za-z ]+$/;
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let phonePattern = /^[0-9]{10}$/;
+
+        if (name === "") {
+          alert("Name is required");
+          return false;
+        }
+
+        if (!namePattern.test(name)) {
+          alert("Enter valid name");
+          return false;
+        }
+
+        if (!emailPattern.test(email)) {
+          alert("Enter valid email");
+          return false;
+        }
+
+        if (!phonePattern.test(phone)) {
+          alert("Enter valid 10 digit phone number");
+          return false;
+        }
+
+        if (gender === "") {
+          alert("Select gender");
+          return false;
+        }
+
+        let skillsList = skills
+          .split(",")
+          .map((skill) => `<li>${skill.trim()}</li>`)
+          .join("");
+
+        let photoHTML = "";
+
+        if (photoFile) {
+          let reader = new FileReader();
+
+          reader.onload = function (e) {
+            photoHTML = `<img src="${e.target.result}" 
+                      style="width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #444;">`;
+
+            openResumePage();
+          };
+
+          reader.readAsDataURL(photoFile);
+        } else {
+          openResumePage();
+        }
+
+        function openResumePage() {
+          let resumeWindow = window.open("", "_blank");
+
+          resumeWindow.document.write(`
+        <html>
+          <head>
+            <title>${name} Resume</title>
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                padding: 40px;
+                background-color: #f4f4f4;
+              }
+
+              .resume-container {
+                max-width: 800px;
+                margin: auto;
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.2);
+              }
+
+              h1 {
+                margin-bottom: 5px;
+              }
+
+              h2 {
+                border-bottom: 2px solid #c0bab6;
+                padding-bottom: 5px;
+                color: #444;
+                margin-top: 25px;
+              }
+
+              .top-section {
+                text-align: center;
+              }
+
+              ul {
+                padding-left: 20px;
+              }
+
+              p {
+                line-height: 1.6;
+              }
+            </style>
+          </head>
+
+          <body>
+            <div class="resume-container">
+              <div class="top-section">
+                ${photoHTML}
+                <h1>${name}</h1>
+                <p>${email} | ${phone}</p>
+                <p>${linkedin}</p>
+                <p>${github}</p>
+              </div>
+
+              <h2>Personal Information</h2>
+              <p><strong>Date of Birth:</strong> ${dob}</p>
+              <p><strong>Gender:</strong> ${gender}</p>
+
+              <h2>Profile Summary</h2>
+              <p>${bio}</p>
+
+              <h2>Skills</h2>
+              <ul>
+                ${skillsList}
+              </ul>
+
+              <h2>Education</h2>
+              <p>${education}</p>
+
+              <h2>Experience</h2>
+              <p>${experience}</p>
+
+              <h2>Projects</h2>
+              <p>${projects}</p>
+            </div>
+          </body>
+        </html>
+      `);
+
+          resumeWindow.document.close();
+        }
+
+        return false;
+      }
+    </script>
+  </body>
+</html>
